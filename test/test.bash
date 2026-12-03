@@ -1,7 +1,7 @@
 #!/bin/bash
 
 dir=~
-[ "$1" != "" ] && dir="$1"   # 引数があったらそこをros2_wsのある場所にする
+[ "$1" != "" ] && dir="$1"
 
 cd $dir/ros2_ws
 source /opt/ros/jazzy/setup.bash
@@ -11,4 +11,4 @@ source install/setup.bash
 timeout 10 ros2 launch mypkg talk_listen.launch.py > /tmp/mypkg.log
 
 cat /tmp/mypkg.log
-cat /tmp/mypkg.log | grep 'age: 41'
+cat /tmp/mypkg.log | grep 'Listen: 10'

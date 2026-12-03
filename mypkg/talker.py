@@ -1,22 +1,25 @@
-
 import rclpy
 from rclpy.node import Node
-from person_msgs.srv import Query
+from std_msgs.msg import Int16
 
 rclpy.init()
 node = Node("talker")
 
-def cb(request, response):
-    if request.name == "鈴木太郎":
-        response.age = 41
-    else:
-        response.age = 255
+pub = node.create_publisher(Int16, "countup", 10)
 
-    return response
+n = 0
+
+def cb():
+    global n
+    msg = Int16()
+    msg.data = n
+    pub.publish(msg)
+    n += 1
 
 def main():
-    srv = node.create_service(Query, "query", cb)
+    node.create_timer(0.5, cb)
     rclpy.spin(node)
 
 if __name__ == '__main__':
     main()
+
