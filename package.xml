@@ -1,12 +1,20 @@
 <?xml version="1.0"?>
-<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd"
+schematypens="http://www.w3.org/2001/XMLSchema"?>
+
 <package format="3">
   <name>mypkg</name>
   <version>0.0.0</version>
-  <description>a package for practice</description>
+
+  <description>My ROS2 package</description>
+
   <maintainer email="s25C1068bb@chibatech.ac.jp">yudai</maintainer>
-  <license>BSD-3-Clause</license>
-  <exec_depend>launch_ros</exec_depend>
+
+  <license>Apache-2.0</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>person_msgs</exec_depend>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>
